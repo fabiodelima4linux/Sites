@@ -1,0 +1,446 @@
+/* CSS3 
+CONSTRUÇÃO GRID 
+AUTOR: FABIO DE LIMA
+
+ ---------- Posicionamento do Grid -------------- */
+
+html {
+	box-sizing: border-box;
+}
+*, *:before, *:after { 
+	box-sizing: inherit;
+}
+body {
+	font:  normal 16px/1.4  sans-serif;
+	background: #fcfcfc;
+	color: #454545;
+	margin: 0 0.1875em; 
+}
+
+/* ------ Posicionamento nos navegadores --------- */
+
+@media screen and (min-width: 40em) { 
+
+	.container	 { 
+		display: grid;
+		grid-template-columns:  repeat(8, 1fr);
+		grid-template-rows: 100px  repeat( 6, auto ) ;
+		grid-gap: 0 10px;
+}
+	.topo { grid-column: 1 / -1;
+	}
+	nav { grid-column: 1 / -1;
+	}
+
+/* -------------- Meio -------------------- */
+
+	main { 
+		grid-column: 1 / -1;   
+		grid-row: 4; 
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: 25px auto 25px auto;
+		grid-column-gap: 10px;
+		
+	}
+	.ultimos-lancamentos > article h1 { 
+		grid-column: 2 / -1; 
+		margin-left: 30px;
+		
+	}
+	.ultimos-lancamentos >article { 
+		width: 49.333%; 
+		height: auto;
+		
+	}
+	.ultimos-lancamentos > article:nth-child(odd) { 
+		float: left; 
+		
+	.ultimos-lancamentos > article:nth-child(even) { 
+		float: right;
+		
+	}
+
+	/* -------------- Coluna direita -------------------- */
+	
+	aside { 
+		grid-column: 1 / -1;  
+		grid-row: 5;
+		border: 2px solid #000;
+	}
+	.barra-inferior { 
+		grid-column: 1 / -1; 
+	}
+	.topo, nav, 
+	.rodape, 
+	.barra-inferior { 
+		display: flex; 
+		justify-content: space-around; 
+	}
+	.ads img { 
+		width: 32%; 
+		margin-top: 10px; 
+		float: left; 
+	}
+	.ad2 img, 
+	.ad4 img { 
+		margin: 0 2%; 
+	}
+	.ad6 img { 
+		margin-right: 36%; 
+	}
+	.banner { 
+		grid-column: 1 / -1; 
+		grid-row: 3; 
+	}
+	.rodape { 
+		grid-column: 1 / -1;
+	}
+	.topo { 
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.busca { 
+		float: right;
+		width: 100%;
+	}
+	.topo ul, nav ul:last-of-type {
+		float: right;
+	}
+	.rodape  {
+		display: flex;
+		justify-content: space-between;
+	}
+}
+
+@media screen and (min-width: 65em) { 
+
+	.container	 { 
+		display: grid;
+		grid-template-columns: 1fr repeat(8, 5.28em) repeat(2, 120px) 1fr;
+		grid-template-rows: 100px  repeat( 5, auto );
+	}
+	.topo, nav { 
+		grid-column: 1 / span 12; 
+	}
+	main { 
+		grid-column: 2 / span 10;   grid-row: 4; 
+		display: grid;
+		width: 750px;
+		grid-template-columns: 1fr;
+		grid-template-rows: 25px auto 25px auto;
+		grid-column-gap: 10px;
+	}
+	.ultimos-lancamentos > article h1 { 
+		grid-column: 1 / -1; 
+		margin: 0;
+	}
+	.ultimos-lancamentos > article { 
+		width: 49.333%; 
+		height: auto;
+	}
+	.ultimos-lancamentos > article:nth-child(odd) { 
+		float: left; 
+	}
+	.ultimos-lancamentos > article:nth-child(even) { 
+		float: right;
+	}
+	aside { 
+		grid-column: 10 / span 2;  
+		grid-row: 4;
+	}
+	.banner { 
+		grid-column: 2 / span 10; 
+		grid-row: 3 ;
+	}
+	.rodape { 
+		grid-column: 1 / span 12; 
+	}
+	.barra-inferior { 
+		grid-column: 1 / span 12; 
+	}
+	.topo, nav, 
+	.rodape, 
+	.barra-inferior { 
+		display: flex; 
+		justify-content: space-around; 
+	}
+	.ads img { 
+		width: 100%; 
+		margin: 0; 
+		float: none; 
+	}
+}
+
+/* Construção do cabeçalho */
+
+.topo { 
+	background: #6a8da6; 
+	color: #fff; 
+}
+.topo ul, nav ul {
+	margin: 0;
+	padding: 10px 0;
+	display: inline-block;
+}
+
+/* Menu horizontal superior*/
+
+nav { 
+	background-color: #304452; 
+	color: #fff; 
+}
+.topo ul li, nav ul li {
+	display: inline-block;
+}
+.topo ul li { 
+	padding-left: 40px;
+	margin-top:30px;
+}
+.topo ul i { 
+	font-size: 30px; 
+}
+.topo a, 
+.topo a:visited,
+nav a, nav a:visited  {
+	font-size: 90%;
+	text-decoration: none;
+	color: #eee;
+  	font-weight: bold;
+  	font-family: sans-serif;
+  	padding: 10px 15px;
+  	transition: all 0.3s ease;
+}
+nav a:hover {
+  color: #007bff;
+}
+
+nav ul:first-of-type li a {
+	padding: 0 10px;
+	border-right: 1px solid #aaa;
+}
+nav ul:first-of-type li:last-child a {
+	border-right: none;
+}
+nav ul:first-of-type li:first-child a {
+	padding-left: 0;
+}
+
+/* Área de Busca*/
+
+.busca { 
+	position: relative;
+	top: 30px;
+	width: 100%;
+	max-width: 330px;
+	height: 24px;
+}
+.busca:before {
+	position: absolute;
+	top: 0;
+	right: 3px;
+	width: 24px;
+	height: 34px;
+	line-height: 34px;
+	font-family: 'FontAwesome';
+	content: '\f002';
+	text-align: center;
+	color: #000;
+}
+.input-busca {
+    width: 100%;
+    height: 34px;
+    padding: 0 5px;
+    background: #fff;
+    border: none;
+    color: #666;
+    font-size: 13px;
+}
+.submit-busca {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    background-repeat:no-repeat;
+} 
+
+button[type="button"] {
+    background: none; 
+    border: none;     
+    padding: 0;       
+    cursor: pointer;  
+    outline: none;    
+}
+button[type="button"] img {
+    display: block;   
+    width: 24px;     
+    height: 24px;
+}
+
+button[type="button"]:hover {
+    opacity: 0.8;    
+}
+/* Construção do Rodapé */
+
+.rodape  {
+	background: #353b40;
+	color: #aaa;
+}
+.rodape h3 {
+	margin: 5px 0;
+	font-size: 100%;
+	border-bottom: 1px solid #aaa;
+	padding-left: 5px;
+}
+ul  {
+	list-style: none;
+}
+.rodape ul  {
+	margin: 0 0 0 -35px;
+}
+.rodape ul li  { 
+	margin-bottom: -4px;
+}
+.rodape a, 
+.rodape a:visited,
+.barra-inferior a, 
+.barra-inferior a:visited  {
+	font-size: 90%;
+	text-decoration: none;
+	color: #aaa;
+}
+.rodape a:hover {
+  color: #007bff;
+}
+.rodape .sociais li {
+	display: inline-block;
+	margin-top: 20px;
+}
+.barra-inferior {
+	background: #2e2e2e;
+	color: #fff;
+	padding: 5px 0;
+}                      
+.barra-inferior p {
+	margin: 0;
+	font-size: 80%;
+	text-decoration: none;
+	color: #aaa;
+}
+
+/* Títulos */
+
+main >  h1 { 
+	background-color: #6a8da6; 
+	color: #fff;
+	font-size: 1em;
+	margin: 0;
+    text-align: center;
+
+}
+article  h1 { 
+	font-size: 0.9em; 
+	float: right;
+	width: 250px;
+	display: block;
+	position: relative;
+	top: -120px;
+}
+
+/* Redes Sociais - X */
+
+.fa-twitter-square:before {
+    content: "𝕏";
+    font-family: sans-serif; 
+    font-style: normal;
+    font-weight: normal;
+    display: inline-block;  
+    border: none;
+    background-color: #555; 
+    border-radius: 4px;      
+    width: 26px;
+    height: 26px;
+    line-height: 26px;      
+    text-align: center;
+    top: -5px;              
+    position: relative;
+}
+
+/* Textos */
+
+.ultimos-lancamentos > article {  
+	border-bottom: 1px solid #ccc;
+	height: 180px;
+	padding: 15px 0;
+}
+.ultimos-lancamentos p {
+	font-size: 80%; 
+	margin: 2px 0;
+	float: right;
+	width: 250px; 
+	margin-top: -120px;
+}
+.ads {
+	text-align: center; 
+}
+
+/* imagens */
+.logo{
+	margin-top: 30px;
+}
+
+img[src*="capa"] { 
+	width: 86px; 
+	height: 124px; 
+}
+
+figure { 
+	margin: 0;
+
+}
+.banner {
+	color: #fff;
+	margin: 0.3125em 0;
+	text-align: center;
+}
+.banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* 1. Quebrar configurações anteriores (Reset) */
+.comprar-form, .btn-comprar, .btn-comprar img {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-sizing: border-box;
+    position: relative; /* Tira do fluxo normal */
+    top:0;            /* Coloca no topo */
+    left: 95%;         /* Move para a metade esquerda */
+    transform: translateX(-95%); /* Centraliza horizontalmente */
+    z-index: 9999;     /* Garante que fique acima de outros elementos */
+    margin: 0;    /* Espaçamento opcional do topo */
+}
+
+/* 2. Estilo do Botão (Removendo bordas/fundo padrão) */
+.btn-comprar {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block; /* Garante que a imagem ocupe o espaço corretamente */
+}
+
+/* 3. Estilo da Imagem (Tamanho) */
+.btn-comprar img {
+    display: block;
+    max-width: 100px; /* Ajuste o tamanho da sua imagem aqui */
+    height: auto;
+}
+footer {
+	padding-bottom: 10px;
+}
